@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeaseTrackr — CA SUV Lease Deals</title>
+  <meta name="description" content="Compare California SUV lease deals with true cost of ownership analysis. Updated daily from Leasehackr marketplace." />
+
+  <!-- Tailwind CSS (core utilities) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+
+  <!-- React 18 -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel for JSX (dev — swap to prebuilt bundle for prod) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+
+  <!-- Recharts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/recharts/2.12.7/Recharts.min.js"></script>
+
+  <!-- Lodash -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+  <!-- Lucide React (icons) -->
+  <script src="https://unpkg.com/lucide-react@0.383.0/dist/umd/lucide-react.min.js"></script>
+
+  <style>
+    body { margin: 0; background: #f9fafb; }
+    #root { min-height: 100vh; }
+    /* Loading screen */
+    .boot-loader { display: flex; align-items: center; justify-content: center; min-height: 100vh; flex-direction: column; gap: 12px; color: #6b7280; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .boot-loader .spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="boot-loader">
+      <div class="spinner"></div>
+      <div>Loading LeaseTrackr...</div>
+    </div>
+  </div>
+
+  <!--
+    The app is loaded as a Babel-transpiled JSX module.
+    For production, you'd precompile this to a .js bundle.
+    For GitHub Pages, Babel in-browser works fine for this size.
+  -->
+  <script type="text/babel" data-type="module">
+    // Shim ES module imports that the JSX expects
+    const { useState, useMemo, useCallback, useReducer, useEffect, createElement } = React;
+
+    // Recharts components
+    const {
+      LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
+      CartesianGrid, BarChart, Bar, Cell, Legend
+    } = Recharts;
+
+    // Lucide icons
+    const {
+      ArrowLeft, Car, Zap, Fuel, Filter, ChevronDown, ChevronUp,
+      TrendingDown, TrendingUp, DollarSign, Wrench, Search, X,
+      BarChart3, Info, Loader
+    } = lucideReact;
+
+    // Lodash
+    const _ = window._;
+
+    // ============================================================
+    // Load the app component inline
+    // ============================================================
+    // We fetch the JSX source and the data files in parallel.
+    // The JSX is embedded below at build time, or loaded from file.
+
+    // For GitHub Pages, we inline the app. The daily task will
+    // regenerate this file with fresh embedded data as needed.
+    // Data files in /data/ are the source of truth.
+  </script>
+
+  <!-- Load the React app -->
+  <script type="text/babel" src="lease-compare.jsx" data-type="module"></script>
+
+  <script type="text/babel">
+    // Mount the app
+    const rootEl = document.getElementById('root');
+    const root = ReactDOM.createRoot(rootEl);
+
+    // The JSX file exports a default component
+    // Babel + script tags make it available as a global
+    // We need to wait for the script to load
+    function tryMount() {
+      if (typeof App !== 'undefined') {
+        root.render(React.createElement(App));
+      } else if (typeof LeaseCompare !== 'undefined') {
+        root.render(React.createElement(LeaseCompare));
+      } else {
+        setTimeout(tryMount, 100);
+      }
+    }
+    tryMount();
+  </script>
+</body>
+</html>
